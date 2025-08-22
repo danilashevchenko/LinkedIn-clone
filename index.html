@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LinkedIn Clone - Professional Network</title>
+    <meta name="description" content="Professional networking platform inspired by LinkedIn. Connect with colleagues, share insights, and discover job opportunities.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,300..800;1,300..800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="header-left">
+                    <div class="logo">in</div>
+                    <div class="search-box">
+                        <input type="text" placeholder="Search" class="search-input">
+                    </div>
+                </div>
+                
+                <nav class="nav">
+                    <a href="#" class="nav-item active" data-page="home">
+                        <div class="nav-icon">🏠</div>
+                        <span>Home</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="network">
+                        <div class="nav-icon">👥</div>
+                        <span>My Network</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="jobs">
+                        <div class="nav-icon">💼</div>
+                        <span>Jobs</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="messaging">
+                        <div class="nav-icon">💬</div>
+                        <span>Messaging</span>
+                    </a>
+                    <a href="#" class="nav-item" data-page="notifications">
+                        <div class="nav-icon">🔔</div>
+                        <span>Notifications</span>
+                    </a>
+                </nav>
+                
+                <div class="header-right">
+                    <div class="user-menu">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Profile" class="user-avatar">
+                        <span>Me</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+            
+            <!-- Home Page -->
+            <div class="page active" id="home-page">
+                <div class="layout">
+                    <!-- Left Sidebar -->
+                    <aside class="sidebar-left">
+                        <div class="profile-card">
+                            <div class="profile-header">
+                                <div class="profile-cover"></div>
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Profile" class="profile-avatar">
+                            </div>
+                            <div class="profile-info">
+                                <h3>Michael Johnson</h3>
+                                <p>Senior Software Engineer at TechCorp</p>
+                                <small>San Francisco Bay Area</small>
+                            </div>
+                            <div class="profile-stats">
+                                <div class="stat">
+                                    <span>Profile viewers</span>
+                                    <strong>127</strong>
+                                </div>
+                                <div class="stat">
+                                    <span>Post impressions</span>
+                                    <strong>1,204</strong>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="recent-activity">
+                            <h4>Recent activity</h4>
+                            <div class="activity-item">
+                                <span class="activity-icon">👤</span>
+                                <div>
+                                    <p>You connected with <strong>Sarah Chen</strong></p>
+                                    <small>2 hours ago</small>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <span class="activity-icon">❤️</span>
+                                <div>
+                                    <p>You liked a post by <strong>David Park</strong></p>
+                                    <small>5 hours ago</small>
+                                </div>
+                            </div>
+                        </div>
+                    </aside>
+
+                    <!-- Main Feed -->
+                    <section class="feed">
+                        <!-- Post Composer -->
+                        <div class="post-composer">
+                            <div class="composer-header">
+                                <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Your avatar" class="composer-avatar">
+                                <button class="start-post-btn" onclick="openPostModal()">Start a post...</button>
+                            </div>
+                            <div class="composer-actions">
+                                <button class="action-btn photo-btn" onclick="openPostModal()">📷 Photo</button>
+                                <button class="action-btn video-btn" onclick="openPostModal()">🎥 Video</button>
+                                <button class="action-btn event-btn" onclick="openPostModal()">📅 Event</button>
+                                <button class="action-btn article-btn" onclick="openPostModal()">📄 Article</button>
+                            </div>
+                        </div>
+
+                        <!-- Posts -->
+                        <div class="posts-container" id="posts-container">
+                            <!-- Posts will be generated by JavaScript -->
+                        </div>
+                    </section>
+
+                    <!-- Right Sidebar -->
+                    <aside class="sidebar-right">
+                        <div class="news-card">
+                            <h4>LinkedIn News</h4>
+                            <div class="news-item">
+                                <h5>Tech layoffs continue in Q4</h5>
+                                <small>Top news • 2,341 readers</small>
+                            </div>
+                            <div class="news-item">
+                                <h5>AI adoption accelerates</h5>
+                                <small>Technology • 1,879 readers</small>
+                            </div>
+                            <div class="news-item">
+                                <h5>Remote work policies evolving</h5>
+                                <small>Workplace • 1,432 readers</small>
+                            </div>
+                        </div>
+
+                        <div class="suggestions-card">
+                            <h4>People you may know</h4>
+                            <div class="suggestion-item">
+                                <img src="https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Emma Wilson" class="suggestion-avatar">
+                                <div class="suggestion-info">
+                                    <h5>Emma Wilson</h5>
+                                    <p>UX Designer at Adobe</p>
+                                    <small>12 mutual connections</small>
+                                </div>
+                                <button class="connect-btn">Connect</button>
+                            </div>
+                            <div class="suggestion-item">
+                                <img src="https://images.unsplash.com/photo-1560250097-0b93528c311a?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="James Rodriguez" class="suggestion-avatar">
+                                <div class="suggestion-info">
+                                    <h5>James Rodriguez</h5>
+                                    <p>Data Scientist at Netflix</p>
+                                    <small>8 mutual connections</small>
+                                </div>
+                                <button class="connect-btn">Connect</button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </div>
+
+            <!-- Network Page -->
+            <div class="page" id="network-page">
+                <div class="page-content">
+                    <h2>My Network</h2>
+                    <div class="network-grid">
+                        <div class="connection-card">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b5c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Sarah Chen">
+                            <h4>Sarah Chen</h4>
+                            <p>Product Manager at Google</p>
+                            <button class="message-btn">Message</button>
+                        </div>
+                        <div class="connection-card">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="David Park">
+                            <h4>David Park</h4>
+                            <p>Engineering Director at Microsoft</p>
+                            <button class="message-btn">Message</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Jobs Page -->
+            <div class="page" id="jobs-page">
+                <div class="page-content">
+                    <h2>Jobs</h2>
+                    <div class="job-filters">
+                        <button class="filter-btn active">All</button>
+                        <button class="filter-btn">Remote</button>
+                        <button class="filter-btn">On-site</button>
+                        <button class="filter-btn">Hybrid</button>
+                    </div>
+                    <div class="jobs-list">
+                        <div class="job-card">
+                            <div class="job-company">TC</div>
+                            <div class="job-info">
+                                <h4>Senior Frontend Developer</h4>
+                                <p>TechCorp</p>
+                                <small>San Francisco, CA • 2 days ago</small>
+                                <div class="job-stats">
+                                    <span>42 applicants</span>
+                                </div>
+                            </div>
+                            <button class="apply-btn">Apply</button>
+                        </div>
+                        <div class="job-card">
+                            <div class="job-company">DS</div>
+                            <div class="job-info">
+                                <h4>Product Designer</h4>
+                                <p>DesignStudio</p>
+                                <small>Remote • 1 week ago</small>
+                                <div class="job-stats">
+                                    <span>18 applicants</span>
+                                </div>
+                            </div>
+                            <button class="apply-btn">Apply</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Messaging Page -->
+            <div class="page" id="messaging-page">
+                <div class="page-content">
+                    <div class="messaging-layout">
+                        <div class="chat-list">
+                            <h3>Messages</h3>
+                            <div class="chat-item active">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b5c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Sarah Chen">
+                                <div class="chat-info">
+                                    <h4>Sarah Chen</h4>
+                                    <p>Thanks for connecting!</p>
+                                    <small>2h</small>
+                                </div>
+                            </div>
+                            <div class="chat-item">
+                                <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="David Park">
+                                <div class="chat-info">
+                                    <h4>David Park</h4>
+                                    <p>Great post about React!</p>
+                                    <small>1d</small>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="chat-area">
+                            <div class="chat-header">
+                                <img src="https://images.unsplash.com/photo-1494790108755-2616b612b5c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Sarah Chen">
+                                <h4>Sarah Chen</h4>
+                            </div>
+                            <div class="chat-messages">
+                                <div class="message received">
+                                    <p>Hi Michael! Thanks for connecting. I saw your post about TypeScript and found it very insightful.</p>
+                                    <small>Yesterday 3:24 PM</small>
+                                </div>
+                                <div class="message sent">
+                                    <p>Thanks Sarah! Glad you found it helpful. Would love to hear your thoughts on the new React features.</p>
+                                    <small>Today 9:15 AM</small>
+                                </div>
+                            </div>
+                            <div class="chat-input">
+                                <input type="text" placeholder="Type a message...">
+                                <button>Send</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Notifications Page -->
+            <div class="page" id="notifications-page">
+                <div class="page-content">
+                    <h2>Notifications</h2>
+                    <div class="notifications-list">
+                        <div class="notification-item">
+                            <img src="https://images.unsplash.com/photo-1494790108755-2616b612b5c8?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Sarah Chen">
+                            <div class="notification-content">
+                                <p><strong>Sarah Chen</strong> liked your post</p>
+                                <small>2 hours ago</small>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <img src="https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="David Park">
+                            <div class="notification-content">
+                                <p><strong>David Park</strong> commented on your post</p>
+                                <small>5 hours ago</small>
+                            </div>
+                        </div>
+                        <div class="notification-item">
+                            <div class="notification-icon">💼</div>
+                            <div class="notification-content">
+                                <p>New job alert: <strong>Senior React Developer</strong> at TechStart</p>
+                                <small>1 day ago</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Post Modal -->
+    <div class="modal" id="post-modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Create a post</h3>
+                <button class="close-btn" onclick="closePostModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="post-author">
+                    <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?ixlib=rb-4.0.3&auto=format&fit=crop&w=150&h=150" alt="Your avatar">
+                    <div>
+                        <h4>Michael Johnson</h4>
+                        <small>Post to Anyone</small>
+                    </div>
+                </div>
+                <textarea placeholder="What do you want to talk about?" rows="4"></textarea>
+                <div class="post-actions">
+                    <button class="action-btn">📷 Photo</button>
+                    <button class="action-btn">🎥 Video</button>
+                    <button class="action-btn">📄 Document</button>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="post-btn" onclick="createPost()">Post</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
