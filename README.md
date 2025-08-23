@@ -1,3 +1,2 @@
 # LinkedIn-Prototype
-Прототип LinkedIn. Сделано в https://replit.com/refer/d280970. 
-Автор: https://t.me/+SsdWC0JsnAcxNjgy
+Прототип LinkedIn. Сделано с помощью нейросетей на https://replit.com/refer/d280970. Автор репозитория: https://t.me/+SsdWC0JsnAcxNjgy
